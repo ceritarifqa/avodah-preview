@@ -1,0 +1,700 @@
+<!DOCTYPE html><html lang="id" class="scroll-smooth"><head>
+<meta name="robots" content="noindex, nofollow">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AVODAH — Work with Purpose. Lead with Impact.</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F2A44',
+        'on-primary': '#FFFFFF',
+        'navy': '#0F2A44',
+        'on-navy': '#FFFFFF',
+        'navy-muted': '#B8C7D6',
+        'navy-deep': '#091B2E',
+        'aqua': '#1F86BF',
+        'aqua-surface': '#176D9E',
+        'on-aqua-surface': '#FFFFFF',
+        'cream': '#F5EFE4',
+        'on-cream': '#0F2A44',
+        'cream-body': '#2E3D4B',
+        'cream-tint': '#EAE1D2',
+        'gold': '#B8893E',
+        'gold-ink': '#7D5920',
+        'surface': '#FFFFFF',
+        'on-surface': '#0F2A44',
+        'hairline': '#D6CEC0',
+        'hairline-navy': '#244361',
+      },
+      borderRadius: {
+        'none': '0px',
+        'DEFAULT': '0px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section-md': '64px',
+        'section-lg': '96px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Cormorant Garamond"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'eyebrow': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['64px', { lineHeight: '70px', letterSpacing: '-0.5px', fontWeight: '300' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '-0.3px', fontWeight: '300' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.2px', fontWeight: '400' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.1px', fontWeight: '400' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '25px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'eyebrow': ['12px', { lineHeight: '16px', letterSpacing: '2.2px', fontWeight: '600' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '1.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-cream text-on-cream antialiased selection:bg-gold selection:text-navy">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation -->
+    <header class="bg-navy text-on-navy border-b border-hairline-navy sticky top-0 z-40">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin h-20 flex items-center justify-between gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-gutter-md shrink-0" aria-label="AVODAH Home">
+          <img src="../img/avodah-logo-header-gelap.png" alt="AVODAH Visi Prima Global" class="h-12 w-auto object-contain">
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-gutter-xl" aria-label="Primary">
+          <a href="#meaning" class="font-label text-label-lg uppercase text-navy-muted hover:text-on-navy transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Meaning</span>
+          </a>
+          <a href="#why-avodah" class="font-label text-label-lg uppercase text-navy-muted hover:text-on-navy transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Why Avodah</span>
+          </a>
+          <a href="#services" class="font-label text-label-lg uppercase text-navy-muted hover:text-on-navy transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Services</span>
+          </a>
+          <a href="#founder" class="font-label text-label-lg uppercase text-navy-muted hover:text-on-navy transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Founder</span>
+          </a>
+          <a href="#approach" class="font-label text-label-lg uppercase text-navy-muted hover:text-on-navy transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Approach</span>
+          </a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: button-primary-on-navy -->
+          <a href="#contact" data-component-id="button-primary-on-navy" data-component-type="button" data-component-variant="primary" class="hidden sm:inline-flex items-center justify-center px-gutter-lg py-3 bg-gold text-navy border border-gold rounded-none transition-colors duration-state-change ease-state-change hover:bg-cream hover:border-cream focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Book a Discovery Call</span>
+          </a>
+
+          <!-- COMPONENT: button-icon -->
+          <button id="mobile-menu-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-nav-drawer" class="lg:hidden inline-flex items-center justify-center w-11 h-11 bg-transparent text-on-navy border border-hairline-navy rounded-none transition-colors duration-state-change ease-state-change hover:border-gold">
+            <span class="material-symbols-outlined text-on-navy" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation Panel -->
+      <div id="mobile-nav-drawer" class="hidden lg:hidden bg-navy-deep border-t border-hairline-navy">
+        <nav class="max-w-[1200px] mx-auto px-gutter-lg py-gutter-lg flex flex-col gap-gutter-md" aria-label="Mobile">
+          <a href="#meaning" class="py-2 border-b border-hairline-navy font-label text-label-lg uppercase text-on-navy">Meaning</a>
+          <a href="#why-avodah" class="py-2 border-b border-hairline-navy font-label text-label-lg uppercase text-on-navy">Why Avodah</a>
+          <a href="#services" class="py-2 border-b border-hairline-navy font-label text-label-lg uppercase text-on-navy">Services</a>
+          <a href="#founder" class="py-2 border-b border-hairline-navy font-label text-label-lg uppercase text-on-navy">Founder</a>
+          <a href="#approach" class="py-2 border-b border-hairline-navy font-label text-label-lg uppercase text-on-navy">Approach</a>
+          <a href="#contact" class="mt-2 inline-flex items-center justify-center px-gutter-lg py-3 bg-gold text-navy border border-gold rounded-none font-label text-label-lg uppercase">
+            <span data-design-text-token="label-lg">Book a Discovery Call</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- 1. Hero Section (Deep Navy + Golden Hour Jakarta) -->
+      <section class="bg-navy text-on-navy pt-section-md md:pt-section-lg pb-0">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-end pb-section-md">
+            <div class="lg:col-span-8 flex flex-col items-start gap-gutter-lg">
+              <div class="w-10 h-px bg-gold" aria-hidden="true"></div>
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold">
+                PRACTICAL DEVELOPMENT · REAL IMPACT
+              </span>
+              <!-- COMPONENT: typography-display -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-xl" class="font-display text-display-xl-mobile md:text-display-xl text-on-navy text-balance">
+                Work with Purpose.<br><span class="italic text-gold">Lead with Impact.</span>
+              </h1>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-navy-muted max-w-prose text-pretty">
+                Mitra pengembangan kepemimpinan dan bisnis berbasis praktik nyata bagi perbankan, perusahaan asuransi jiwa, serta para pemimpin yang membangun masa depan industri.
+              </p>
+              <div class="pt-gutter-sm flex flex-wrap items-center gap-gutter-md">
+                <a href="#contact" data-component-id="button-primary-on-navy" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-gold text-navy border border-gold rounded-none transition-colors duration-state-change ease-state-change hover:bg-cream hover:border-cream">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Book a Discovery Call</span>
+                </a>
+                <a href="#services" data-component-id="button-secondary-on-navy" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-gutter-lg py-gutter-md bg-transparent text-on-navy border border-hairline-navy rounded-none transition-colors duration-state-change ease-state-change hover:border-gold hover:text-gold">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Explore Services</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 lg:pb-gutter-sm flex flex-col gap-gutter-sm lg:border-l lg:border-hairline-navy lg:pl-gutter-xl">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold">PT AVODAH VISI PRIMA GLOBAL</span>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted text-pretty">
+                Pengalaman lebih dari tiga dekade di pucuk pimpinan perbankan dan asuransi jiwa Indonesia, kini didedikasikan untuk membangun para pemimpin berikutnya.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Full-bleed Golden Hour Jakarta Photography -->
+        <div class="w-full max-w-[1440px] mx-auto">
+          <img src="../img/city-sunset.jpg" alt="Pemandangan senja kota Jakarta dan Monas dari ruang kerja eksekutif" class="w-full h-[320px] md:h-[460px] object-cover object-center rounded-none block">
+        </div>
+
+        <!-- Aqua Pillar Band (LEAD · GROW · REPRESENT) -->
+        <div class="bg-aqua-surface text-on-aqua-surface">
+          <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-gutter-lg grid grid-cols-3 text-center">
+            <a href="#pillar-lead" class="font-eyebrow text-eyebrow uppercase text-on-aqua-surface hover:text-cream transition-colors duration-state-change">
+              <span data-design-text-token="eyebrow">LEAD</span>
+            </a>
+            <a href="#pillar-grow" class="font-eyebrow text-eyebrow uppercase text-on-aqua-surface hover:text-cream transition-colors duration-state-change border-x border-on-aqua-surface/30">
+              <span data-design-text-token="eyebrow">GROW</span>
+            </a>
+            <a href="#pillar-represent" class="font-eyebrow text-eyebrow uppercase text-on-aqua-surface hover:text-cream transition-colors duration-state-change">
+              <span data-design-text-token="eyebrow">REPRESENT</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. The Meaning of Our Name (Warm Cream) -->
+      <section id="meaning" class="bg-cream text-on-cream py-section-md md:py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="max-w-2xl mx-auto text-center flex flex-col items-center gap-gutter-md mb-section-md">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-ink">
+              THE MEANING OF OUR NAME
+            </span>
+            <div dir="rtl" lang="he" class="font-display text-display-lg text-gold-ink leading-none pt-gutter-xs">
+              עֲבוֹדָה
+            </div>
+            <h2 data-design-text-token="display-xl" class="font-display italic text-display-xl-mobile md:text-display-xl text-navy">
+              Avodah
+            </h2>
+            <div class="w-10 h-px bg-gold my-gutter-xs" aria-hidden="true"></div>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-cream-body text-pretty">
+              Kata Ibrani kuno yang tidak memiliki satu padanan tunggal. Satu kata ini merangkum tiga makna sekaligus.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 border-y border-hairline">
+            <article class="py-gutter-xl md:pr-gutter-xl flex flex-col gap-gutter-sm border-b md:border-b-0 md:border-r border-hairline">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow text-aqua-surface tabular-nums">01</span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-navy">
+                Work
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-navy">
+                Praktis dan berakar pada pengalaman nyata.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Perangkat kerja, kerangka berpikir, serta pendampingan langsung untuk memastikan eksekusi berjalan di lapangan.
+              </p>
+            </article>
+
+            <article class="py-gutter-xl md:px-gutter-xl flex flex-col gap-gutter-sm border-b md:border-b-0 md:border-r border-hairline">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow text-aqua-surface tabular-nums">02</span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-navy">
+                Service
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-navy">
+                Hadir untuk menumbuhkan orang lain.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Mentoring, coaching, dan pengembangan kapabilitas tim agar setiap individu mampu bertumbuh secara konsisten.
+              </p>
+            </article>
+
+            <article class="py-gutter-xl md:pl-gutter-xl flex flex-col gap-gutter-sm">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow text-aqua-surface tabular-nums">03</span>
+              <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-navy">
+                Calling
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-navy">
+                Integritas dan makna di balik pekerjaan.
+              </p>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Kepemimpinan yang berkarakter serta pembawaan diri profesional yang jujur terhadap nilai institusi.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Brand Essence Band (Deep Navy) -->
+      <section class="bg-navy text-on-navy py-section-md">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin text-center flex flex-col items-center gap-gutter-md">
+          <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold">
+            OUR BRAND ESSENCE
+          </span>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-navy">
+            Work as a calling.
+          </h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-navy-muted max-w-xl text-pretty">
+            Pekerjaan yang dijalankan dengan integritas, tujuan yang jelas, dan kepedulian mendalam melampaui sekadar tugas rutin. Pekerjaan adalah panggilan pengabdian.
+          </p>
+        </div>
+      </section>
+
+      <!-- 3. Why Avodah & Who We Serve (Warm Cream) -->
+      <section id="why-avodah" class="bg-cream text-on-cream py-section-md md:py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl pb-section-md border-b border-hairline">
+            <div class="lg:col-span-5 flex flex-col items-start gap-gutter-md">
+              <div class="w-10 h-px bg-gold" aria-hidden="true"></div>
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-ink">
+                WHY AVODAH
+              </span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-navy text-balance">
+                A Partner Who Has Sat <span class="italic text-aqua-surface">in the Same Chair.</span>
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Bagi bank, perusahaan asuransi jiwa, dan organisasi yang ingin menumbuhkan pemimpin sekaligus menggerakkan bisnis, Avodah hadir sebagai mitra pengembangan yang berakar pada pengalaman direksi dan operasional nyata.
+              </p>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col border-t border-hairline">
+              <div class="py-gutter-lg border-b border-hairline grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+                <span data-design-text-token="eyebrow" class="sm:col-span-1 font-eyebrow text-eyebrow text-gold-ink tabular-nums">01</span>
+                <h3 data-design-text-token="title-lg" class="sm:col-span-4 font-title text-title-lg text-navy">Practitioner-Led</h3>
+                <p data-design-text-token="body-md" class="sm:col-span-7 font-body text-body-md text-cream-body text-pretty">
+                  Dibangun oleh seorang praktisi yang mendirikan dan membesarkan bisnis dari nol, sehingga setiap materi lahir dari keputusan nyata di lapangan.
+                </p>
+              </div>
+
+              <div class="py-gutter-lg border-b border-hairline grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+                <span data-design-text-token="eyebrow" class="sm:col-span-1 font-eyebrow text-eyebrow text-gold-ink tabular-nums">02</span>
+                <h3 data-design-text-token="title-lg" class="sm:col-span-4 font-title text-title-lg text-navy">Every Distribution Channel</h3>
+                <p data-design-text-token="body-md" class="sm:col-span-7 font-body text-body-md text-cream-body text-pretty">
+                  Memahami bancassurance dari sisi bank maupun perusahaan asuransi jiwa, disertai pengalaman langsung membangun kanal keagenan, worksite, dan telemarketing.
+                </p>
+              </div>
+
+              <div class="py-gutter-lg border-b border-hairline grid grid-cols-1 sm:grid-cols-12 gap-gutter-md items-center">
+                <span data-design-text-token="eyebrow" class="sm:col-span-1 font-eyebrow text-eyebrow text-gold-ink tabular-nums">03</span>
+                <h3 data-design-text-token="title-lg" class="sm:col-span-4 font-title text-title-lg text-navy">Purpose-Driven</h3>
+                <p data-design-text-token="body-md" class="sm:col-span-7 font-body text-body-md text-cream-body text-pretty">
+                  Menempatkan pekerjaan sebagai panggilan yang menuntut integritas, semangat melayani, dan dampak jangka panjang bagi institusi.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Who We Serve -->
+          <div class="pt-section-md flex flex-col gap-gutter-lg">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-ink">
+              WHO WE SERVE
+            </span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-hairline">
+              <div class="py-gutter-lg sm:pr-gutter-lg border-b lg:border-b-0 sm:border-r border-hairline">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy mb-1">Banks</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">Perbankan nasional, regional, serta layanan Priority dan Private Banking.</p>
+              </div>
+              <div class="py-gutter-lg sm:px-gutter-lg border-b lg:border-b-0 lg:border-r border-hairline">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy mb-1">Life Insurance Companies</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">Perusahaan asuransi jiwa yang memperkuat kanal distribusi dan kemitraan bank.</p>
+              </div>
+              <div class="py-gutter-lg sm:pr-gutter-lg lg:px-gutter-lg border-b sm:border-b-0 sm:border-r border-hairline">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy mb-1">State-Owned Enterprises</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">Badan Usaha Milik Negara (BUMN) yang menjalankan transformasi kepemimpinan dan kinerja.</p>
+              </div>
+              <div class="py-gutter-lg sm:pl-gutter-lg">
+                <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy mb-1">Corporate Leaders</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">Para eksekutif dan pimpinan senior di sektor jasa keuangan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Services & Pillars (Aqua Header Band + Cream Grid) -->
+      <section id="services" class="bg-cream text-on-cream">
+        <div class="bg-aqua-surface text-on-aqua-surface py-section-md">
+          <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-on-aqua-surface block mb-gutter-md">
+              OUR SERVICES
+            </span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-aqua-surface">
+              Five Services. Three Pillars.<br><span class="italic">One Purpose.</span>
+            </h2>
+          </div>
+        </div>
+
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-section-md md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-stretch">
+
+            <!-- Pillar 1: LEAD -->
+            <article id="pillar-lead" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border-t-4 border-navy p-gutter-xl flex flex-col gap-gutter-lg rounded-none">
+              <header class="pb-gutter-md border-b border-hairline">
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-widest text-navy">LEAD</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">Growing leaders and teams</p>
+              </header>
+
+              <div class="flex flex-col gap-gutter-lg flex-1">
+                <div>
+                  <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-aqua-surface mb-2">Practical Leadership</h4>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                    Modul unggulan I Know What Is Expected of Me yang dibangun di atas kerangka 5 Levels of Leadership karya John Maxwell, dirancang untuk penerapan kepemimpinan sehari-hari.
+                  </p>
+                </div>
+
+                <div class="pt-gutter-md border-t border-hairline">
+                  <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-aqua-surface mb-2">People Development</h4>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                    Pelatihan berbasis skenario nyata bagi tim penjualan dan layanan nasabah agar dipercaya klien, dengan fokus khusus pada layanan Priority dan Private Banking.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pillar 2: GROW -->
+            <article id="pillar-grow" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border-t-4 border-aqua-surface p-gutter-xl flex flex-col gap-gutter-lg rounded-none">
+              <header class="pb-gutter-md border-b border-hairline">
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-widest text-navy">GROW</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">Growing the business</p>
+              </header>
+
+              <div class="flex flex-col gap-gutter-lg flex-1">
+                <div>
+                  <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-aqua-surface mb-2">Bancassurance Business Consulting</h4>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                    Pendampingan menyeluruh dari perumusan strategi hingga eksekusi bisnis bancassurance, melihat kebutuhan dari perspektif bank maupun perusahaan asuransi jiwa.
+                  </p>
+                </div>
+
+                <div class="pt-gutter-md border-t border-hairline">
+                  <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-aqua-surface mb-2">Sales Effectiveness</h4>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                    Penguatan keterampilan penjualan konsultatif, kedisiplinan kebiasaan coaching oleh pimpinan cabang, serta produktivitas tim yang berkelanjutan.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Pillar 3: REPRESENT -->
+            <article id="pillar-represent" data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface text-on-surface border-t-4 border-gold p-gutter-xl flex flex-col justify-between gap-gutter-lg rounded-none">
+              <div class="flex flex-col gap-gutter-lg">
+                <header class="pb-gutter-md border-b border-hairline">
+                  <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg uppercase tracking-widest text-navy">REPRESENT</h3>
+                  <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">Growing trust and presence</p>
+                </header>
+
+                <div>
+                  <h4 data-design-text-token="title-lg" class="font-title text-title-lg text-aqua-surface mb-2">Personal Branding &amp; Professional Presence</h4>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                    Membangun kredibilitas pribadi, pembawaan eksekutif, komunikasi yang meyakinkan, serta representasi diri yang selaras dengan reputasi institusi.
+                  </p>
+                </div>
+              </div>
+
+              <div class="bg-cream-tint p-gutter-md border-l-2 border-gold">
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-gold-ink">
+                  Dipimpin langsung oleh Certified Brand Image Professional (CBIP).
+                </p>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <div class="bg-navy text-on-navy py-gutter-xl">
+          <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin flex items-center gap-gutter-lg">
+            <div class="w-10 h-px bg-gold shrink-0" aria-hidden="true"></div>
+            <p data-design-text-token="headline-md" class="font-headline italic text-headline-md text-on-navy text-pretty">
+              Each pillar can be delivered on its own, or combined into one development program.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Founder & Track Record (Warm Cream) -->
+      <section id="founder" class="bg-cream text-on-cream py-section-md md:py-section-lg">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="mb-gutter-xl">
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-ink block mb-gutter-sm">
+              OUR FOUNDER
+            </span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-navy">
+              From Building Businesses<br><span class="italic text-aqua-surface">to Building People</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start pb-section-md">
+            <div class="lg:col-span-5 flex flex-col gap-gutter-md">
+              <img src="../img/a-founder.jpg" alt="Fabiola Sondakh, Founder and Director of PT Avodah Visi Prima Global" class="w-full h-[460px] object-cover object-top rounded-none block">
+              <div class="w-16 h-0.5 bg-gold" aria-hidden="true"></div>
+            </div>
+
+            <div class="lg:col-span-7 flex flex-col gap-gutter-lg">
+              <div>
+                <h3 data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile md:text-headline-lg text-navy">
+                  Fabiola Sondakh
+                </h3>
+                <p data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-aqua-surface mt-1 leading-relaxed">
+                  FOUNDER &amp; DIRECTOR · CERTIFIED BRAND IMAGE PROFESSIONAL · ERICKSON PROFESSIONAL COACH
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-gutter-md">
+                <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                  <strong class="text-navy font-semibold">Building.</strong> Lebih dari tiga dekade berkarier di industri asuransi jiwa dan perbankan, meluncurkan lini bisnis baru serta membenahi operasi yang telah mapan, dengan pembelajaran yang seimbang dari keberhasilan maupun tantangan restrukturisasi.
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                  <strong class="text-navy font-semibold">Leading.</strong> Membangun kanal distribusi asuransi dari awal, mulai dari bancassurance di sisi bank maupun perusahaan asuransi hingga keagenan, worksite, dan telemarketing, sampai tingkat direksi.
+                </p>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                  <strong class="text-navy font-semibold">Serving.</strong> Kini mendampingi dan melatih para pemimpin bisnis dengan membawa pengalaman korporasi nyata ke dalam praktik kepemimpinan dan pengembangan sumber daya manusia.
+                </p>
+              </div>
+
+              <!-- Career Track Record -->
+              <div class="pt-gutter-md border-t border-hairline">
+                <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-ink block mb-gutter-md">
+                  SELECTED CAREER TRACK RECORD
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-gutter-xl gap-y-gutter-md">
+                  <div class="pb-gutter-sm border-b border-hairline">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-navy">Director of Individual Business</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">PT Asuransi Jiwa IFG (IFG Life)</p>
+                  </div>
+                  <div class="pb-gutter-sm border-b border-hairline">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-navy">Director of Individual Business &amp; Restructuring</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">PT Asuransi Jiwasraya (Persero)</p>
+                  </div>
+                  <div class="pb-gutter-sm border-b border-hairline">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-navy">Director of Retail Marketing</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">PT BRI Life</p>
+                  </div>
+                  <div class="pb-gutter-sm border-b border-hairline">
+                    <p data-design-text-token="body-md" class="font-body text-body-md text-navy">VP Bancassurance</p>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body">PT Bank Negara Indonesia (Persero) Tbk.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4-Column Track Record Numbers -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 border-y border-hairline mb-section-md">
+            <div class="py-gutter-lg pr-gutter-lg border-b lg:border-b-0 border-r border-hairline">
+              <div data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-aqua-surface tabular-nums">30+</div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body mt-1">Tahun di industri asuransi dan perbankan</p>
+            </div>
+            <div class="py-gutter-lg px-gutter-lg border-b lg:border-b-0 lg:border-r border-hairline">
+              <div data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-aqua-surface tabular-nums">20+</div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body mt-1">Tahun membangun bisnis bancassurance</p>
+            </div>
+            <div class="py-gutter-lg pr-gutter-lg lg:px-gutter-lg border-r border-hairline">
+              <div data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-aqua-surface tabular-nums">9</div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body mt-1">Institusi keuangan</p>
+            </div>
+            <div class="py-gutter-lg pl-gutter-lg">
+              <div data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-aqua-surface tabular-nums">9</div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-cream-body mt-1">Sertifikasi profesional</p>
+            </div>
+          </div>
+
+          <!-- Founder Quote Block -->
+          <blockquote class="bg-navy text-on-navy p-gutter-xl md:p-section-md">
+            <p data-design-text-token="headline-lg" class="font-display italic text-headline-lg-mobile md:text-headline-lg text-on-navy text-balance mb-gutter-md">
+              &#34;For thirty years, I built businesses. Now I build the people who will build what comes next.&#34;
+            </p>
+            <footer data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold">
+              FABIOLA SONDAKH
+            </footer>
+          </blockquote>
+        </div>
+      </section>
+
+      <!-- 6. Approach (White Surface) -->
+      <section id="approach" class="bg-surface text-on-surface py-section-md md:py-section-lg border-t border-hairline">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin">
+          <div class="max-w-2xl mb-section-md">
+            <div class="w-10 h-px bg-gold mb-gutter-md" aria-hidden="true"></div>
+            <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold-ink block mb-gutter-sm">
+              OUR APPROACH
+            </span>
+            <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-navy">
+              Diagnose, Design, Deliver, <span class="italic text-aqua-surface">Sustain.</span>
+            </h2>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-y border-hairline">
+            <div class="py-gutter-xl sm:pr-gutter-xl border-b lg:border-b-0 sm:border-r border-hairline flex flex-col gap-gutter-sm">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow text-gold-ink tabular-nums">01</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">Diagnose</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Memetakan konteks organisasi, struktur kanal distribusi, serta kebutuhan nyata para pemimpin sebelum menyusun intervensi.
+              </p>
+            </div>
+
+            <div class="py-gutter-xl sm:px-gutter-xl border-b lg:border-b-0 lg:border-r border-hairline flex flex-col gap-gutter-sm">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow text-gold-ink tabular-nums">02</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">Design</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Merancang modul, kerangka kerja, dan alur pendampingan yang selaras dengan sasaran bisnis serta karakter institusi.
+              </p>
+            </div>
+
+            <div class="py-gutter-xl sm:pr-gutter-xl lg:px-gutter-xl border-b sm:border-b-0 sm:border-r border-hairline flex flex-col gap-gutter-sm">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow text-gold-ink tabular-nums">03</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">Deliver</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Menjalankan sesi pelatihan, coaching, dan konsultasi berbasis skenario bisnis nyata agar langsung dapat diterapkan keesokan hari.
+              </p>
+            </div>
+
+            <div class="py-gutter-xl sm:pl-gutter-xl flex flex-col gap-gutter-sm">
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow text-gold-ink tabular-nums">04</span>
+              <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-navy">Sustain</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-cream-body text-pretty">
+                Menjaga kesinambungan kebiasaan kepemimpinan dan ritme eksekusi tim agar dampak perubahan bertahan dalam hitungan tahun.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Closing Invitation (Deep Navy + Golden Hour Jakarta Sunset) -->
+      <section id="contact" class="bg-navy text-on-navy">
+        <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin py-section-md md:py-section-lg">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+              <div class="w-10 h-px bg-gold" aria-hidden="true"></div>
+              <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold">
+                LET&#39;S WORK TOGETHER
+              </span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-on-navy text-balance">
+                Ready to Build <span class="italic text-gold">What Comes Next.</span>
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-navy-muted max-w-prose text-pretty">
+                Diskusikan kebutuhan pengembangan kepemimpinan, penguatan tim penjualan, maupun strategi bancassurance organisasi bersama Avodah melalui sesi penjajakan awal.
+              </p>
+
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <a href="mailto:info@avodah.co.id?subject=Discovery%20Call%20Inquiry%20-%20AVODAH" data-component-id="button-primary-on-navy" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center px-gutter-xl py-gutter-md bg-gold text-navy border border-gold rounded-none transition-colors duration-state-change ease-state-change hover:bg-cream hover:border-cream">
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg uppercase">Book a Discovery Call</span>
+                </a>
+              </div>
+
+              <div class="w-full pt-gutter-lg mt-gutter-sm border-t border-hairline-navy grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg">
+                <div>
+                  <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold block mb-1">Email</span>
+                  <a href="mailto:info@avodah.co.id" class="font-body text-body-md text-on-navy hover:text-gold transition-colors duration-state-change">
+                    info@avodah.co.id
+                  </a>
+                </div>
+                <div>
+                  <span data-design-text-token="eyebrow" class="font-eyebrow text-eyebrow uppercase text-gold block mb-1">WhatsApp</span>
+                  <span class="font-body text-body-md text-navy-muted tabular-nums">[Nomor WhatsApp]</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-6">
+              <img src="../img/city-leader.jpg" alt="Pemimpin bisnis memandang cakrawala Jakarta saat senja" class="w-full h-[340px] md:h-[440px] object-cover object-center rounded-none block">
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-deep text-on-navy border-t border-hairline-navy py-gutter-xl">
+      <div class="max-w-[1200px] mx-auto px-gutter-lg md:px-page-margin flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <img src="../img/avodah-logo-header-gelap.png" alt="AVODAH Visi Prima Global" class="h-10 w-auto object-contain">
+          <div class="border-l border-hairline-navy pl-gutter-lg">
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-navy">PT Avodah Visi Prima Global</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Work with Purpose. Lead with Impact.</p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-gutter-lg">
+          <a href="mailto:info@avodah.co.id" class="font-body text-body-sm text-navy-muted hover:text-on-navy transition-colors duration-state-change">info@avodah.co.id</a>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-navy-muted">Jakarta, Indonesia</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('mobile-menu-toggle');
+      var drawer = document.getElementById('mobile-nav-drawer');
+      if (!toggle || !drawer) return;
+
+      toggle.addEventListener('click', function () {
+        var isHidden = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden');
+        toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      });
+
+      var links = drawer.querySelectorAll('a');
+      for (var i = 0; i < links.length; i++) {
+        links[i].addEventListener('click', function () {
+          drawer.classList.add('hidden');
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

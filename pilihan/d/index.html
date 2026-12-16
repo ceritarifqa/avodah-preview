@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>AVODAH · Work with Purpose. Lead with Impact.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Frank+Ruhl+Libre:wght@400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0F2A44; --navy-2:#13314F; --aqua:#1F86BF; --cream:#F5EFE4; --gold:#B8893E; --gold-soft:#D4B07A;
+  --ink:#24323F; --muted:#5E6A75; --line:rgba(15,42,68,.16); --line-dark:rgba(245,239,228,.16);
+  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Inter",system-ui,sans-serif;
+  --wrap:1200px; --pad:64px; --sec:140px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-size:16px;line-height:1.7;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad)}
+
+/* type */
+.label{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+.h1,.h2{font-family:var(--serif);font-weight:400;line-height:1.06;letter-spacing:-.005em}
+.h1{font-size:clamp(46px,4.6vw,72px)}
+.h2{font-size:clamp(38px,3.7vw,58px)}
+.accent{font-family:var(--serif);font-style:italic;font-weight:400;line-height:1.06}
+.accent.h1{color:var(--gold-soft)}
+.rule{width:56px;height:1px;background:var(--gold)}
+.lead{font-size:17px;line-height:1.7}
+.runhead{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);padding-bottom:72px}
+.dark .runhead{color:rgba(245,239,228,.45)}
+
+/* buttons */
+.btn{display:inline-block;font-size:13px;font-weight:500;letter-spacing:.08em;padding:17px 30px;border:1px solid var(--gold);color:var(--cream);transition:background .4s,color .4s}
+.btn:hover{background:var(--gold);color:var(--navy)}
+.btn.on-light{color:var(--navy)}
+.link{font-size:13px;font-weight:500;letter-spacing:.08em;padding-bottom:5px;border-bottom:1px solid var(--gold);transition:color .3s}
+.link:hover{color:var(--gold)}
+
+/* header */
+.site-head{background:var(--navy);border-bottom:1px solid var(--line-dark);position:relative;z-index:5}
+.site-head .wrap{display:flex;align-items:center;justify-content:space-between;height:88px;max-width:none}
+.site-head img{height:38px;width:auto}
+.nav{display:flex;gap:38px;align-items:center}
+.nav a{font-size:13px;color:rgba(245,239,228,.78);letter-spacing:.04em;transition:color .3s}
+.nav a:hover,.nav a.current{color:var(--cream)}
+.nav a.current{border-bottom:1px solid var(--gold);padding-bottom:4px}
+.nav .btn{padding:11px 22px;color:var(--cream)}
+.menu-btn{display:none;background:none;border:1px solid var(--line-dark);color:var(--cream);font:500 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:10px 16px;cursor:pointer}
+
+/* hero = sampul compro */
+.hero{display:grid;grid-template-columns:6fr 5fr;min-height:calc(100vh - 88px - 64px);min-height:max(640px,calc(100vh - 152px));background:var(--navy);color:var(--cream)}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:96px 56px 96px max(var(--pad),calc((100vw - var(--wrap))/2 + var(--pad)))}
+.hero-copy .label{margin-bottom:40px}
+.hero-copy .rule{margin-bottom:36px}
+.hero-copy .lead{max-width:470px;margin-top:36px;color:rgba(245,239,228,.82)}
+.hero-cta{display:flex;align-items:center;gap:36px;margin-top:48px}
+.hero-img{overflow:hidden}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:62% center}
+.band{background:var(--aqua);color:#fff}
+.band .wrap{display:flex;justify-content:space-between;align-items:center;height:64px}
+.band span{font-size:12px;font-weight:500;letter-spacing:.42em}
+
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy>*{opacity:0;transform:translateY(14px);animation:rise 1.4s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-copy>*:nth-child(2){animation-delay:.12s}.hero-copy>*:nth-child(3){animation-delay:.24s}
+  .hero-copy>*:nth-child(4){animation-delay:.36s}.hero-copy>*:nth-child(5){animation-delay:.5s}.hero-copy>*:nth-child(6){animation-delay:.64s}
+  .hero-img img{animation:settle 3.2s cubic-bezier(.2,.7,.2,1) forwards;transform:scale(1.05)}
+}
+@keyframes rise{to{opacity:1;transform:none}}
+@keyframes settle{to{transform:scale(1)}}
+
+/* section base */
+.sec{padding:var(--sec) 0}
+.dark{background:var(--navy);color:var(--cream)}
+.white{background:#fff}
+
+/* 02 makna nama */
+.meaning{text-align:center}
+.hebrew{font-family:"Frank Ruhl Libre",serif;font-size:46px;color:var(--gold);margin:32px 0 4px;direction:rtl}
+.avodah-word{font-family:var(--serif);font-style:italic;font-size:clamp(84px,9vw,132px);line-height:1;color:var(--navy)}
+.meaning .rule{margin:34px auto}
+.meaning .intro{max-width:440px;margin:0 auto;color:var(--muted)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);margin-top:88px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:left}
+.three>div{padding:44px 40px 48px}
+.three>div+div{border-left:1px solid var(--line)}
+.num{font-size:11px;font-weight:600;letter-spacing:.2em;color:var(--gold)}
+.three h3{font-family:var(--serif);font-weight:400;font-size:38px;color:var(--navy);margin:10px 0 14px;line-height:1.1}
+.three strong{display:block;font-weight:500;color:var(--navy);margin-bottom:8px}
+.three p{font-size:15px;color:var(--muted)}
+
+.essence{text-align:center;padding:112px 0}
+.essence .h2{margin:22px 0 20px}
+.essence p{max-width:520px;margin:0 auto;color:rgba(245,239,228,.72)}
+
+.photo-strip{height:440px;overflow:hidden}
+.photo-strip img{width:100%;height:100%;object-fit:cover}
+
+/* 03 why */
+.why-top{display:grid;grid-template-columns:6fr 5fr;gap:80px;align-items:end}
+.why-top .label{margin-bottom:28px}
+.why-top p{color:var(--muted)}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:80px}
+.tile{background:var(--navy);color:var(--cream);padding:40px 36px 44px;border-top:2px solid var(--gold)}
+.tile .n{font-family:var(--serif);font-size:40px;color:var(--gold-soft);line-height:1}
+.tile h3{font-size:16px;font-weight:500;margin:28px 0 10px;letter-spacing:.01em}
+.tile p{font-size:15px;color:rgba(245,239,228,.7)}
+.serve{display:grid;grid-template-columns:3fr 9fr;gap:40px;align-items:center;margin-top:96px;padding-top:48px;border-top:1px solid var(--line)}
+.pills{display:flex;flex-wrap:wrap;gap:12px}
+.pills span{border:1px solid rgba(15,42,68,.3);border-radius:100px;padding:9px 20px;font-size:14px;color:var(--navy)}
+
+/* 04 services */
+.svc-head{background:var(--aqua);color:#fff;padding:var(--sec) 0 110px}
+.svc-head .runhead{color:rgba(255,255,255,.6)}
+.svc-head .label{color:#fff;opacity:.85;margin-bottom:26px}
+.svc-head .accent{color:var(--cream)}
+.svc-body{padding:0 0 0;background:var(--cream)}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;padding:80px 0 100px}
+.pillar{background:#fff;padding:44px 40px 48px;border-top:3px solid var(--navy)}
+.pillar.grow{border-top-color:var(--aqua)}.pillar.rep{border-top-color:var(--gold)}
+.pillar h3{font-family:var(--serif);font-weight:500;font-size:30px;letter-spacing:.14em;color:var(--navy)}
+.pillar .sub{font-size:13px;color:var(--muted);margin:4px 0 28px;padding-bottom:28px;border-bottom:1px solid var(--line)}
+.svc+.svc{margin-top:30px}
+.svc h4{font-family:var(--serif);font-weight:500;font-size:24px;line-height:1.2;color:var(--navy);margin-bottom:8px}
+.svc p{font-size:15px;color:var(--muted)}
+.note{margin-top:14px;border-left:1px solid var(--gold);padding:2px 0 2px 14px;font-size:13px;color:var(--navy)}
+.note em{font-family:var(--serif);font-size:16px}
+.combine{background:var(--navy);color:var(--cream)}
+.combine .wrap{display:flex;align-items:center;gap:28px;height:110px}
+.combine .rule{flex:0 0 48px}
+.combine p{font-family:var(--serif);font-style:italic;font-size:24px}
+
+/* 05 founder */
+.founder-grid{display:grid;grid-template-columns:5fr 7fr;gap:88px;margin-top:72px;align-items:start}
+.portrait img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%}
+.portrait .rule{margin-top:22px;width:96px}
+.founder-name{font-family:var(--serif);font-size:42px;color:var(--navy);line-height:1.1}
+.titles{font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:12px 0 36px;line-height:1.9}
+.bio p{color:var(--ink);margin-bottom:18px}
+.bio b{font-weight:600;color:var(--navy)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:44px 0 40px;border-top:1px solid var(--line)}
+.stats>div{padding:26px 20px 0 0}
+.stats>div+div{padding-left:22px;border-left:1px solid var(--line)}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:52px;line-height:1;color:var(--gold)}
+.stats span{display:block;font-size:13px;color:var(--muted);margin-top:10px;line-height:1.45}
+.quote{background:var(--navy);color:var(--cream);margin-top:110px;padding:72px 80px;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:end}
+.quote blockquote{font-family:var(--serif);font-style:italic;font-size:clamp(28px,2.6vw,38px);line-height:1.3;max-width:820px}
+
+/* 06 track record */
+.record-photo{height:520px;overflow:hidden}
+.record-photo img{width:100%;height:100%;object-fit:cover;object-position:center 40%}
+.record-grid{display:grid;grid-template-columns:4fr 8fr;gap:80px;margin-top:8px}
+.record-grid .label{margin-bottom:26px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:34px 56px;list-style:none}
+.roles li{position:relative;padding-left:24px}
+.roles li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;background:var(--gold);transform:rotate(45deg)}
+.roles b{display:block;font-weight:500;color:var(--cream);font-size:15.5px;line-height:1.45}
+.roles span{display:block;font-size:13.5px;color:rgba(245,239,228,.58);margin-top:4px}
+.mentor{display:grid;grid-template-columns:4fr 8fr;gap:80px;margin-top:96px;padding-top:44px;border-top:1px solid var(--line-dark)}
+.mentor h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.2}
+.mentor p{color:rgba(245,239,228,.72);max-width:620px}
+
+/* 07 approach */
+.approach-head{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:end}
+.approach-head .label{margin-bottom:26px}
+.approach-head p{color:var(--muted)}
+.accent.gold{color:var(--gold)}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);margin-top:96px;position:relative}
+.timeline::before{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:var(--gold);opacity:.55}
+.step{padding-right:36px;position:relative}
+.step::before{content:"";display:block;width:9px;height:9px;background:var(--gold);transform:rotate(45deg);margin-bottom:34px}
+.step h3{font-family:var(--serif);font-weight:400;font-size:34px;color:var(--navy);margin:8px 0 12px;line-height:1.1}
+.step p{font-size:15px;color:var(--muted)}
+
+/* 08 penutup */
+.closing{padding-bottom:0}
+.closing-grid{display:grid;grid-template-columns:7fr 5fr;gap:80px;align-items:center}
+.closing .label{margin-bottom:28px}
+.closing .lead{color:rgba(245,239,228,.78);max-width:520px;margin-top:30px}
+.closing .hero-cta{margin-top:44px}
+.contact{margin-top:56px;display:grid;grid-template-columns:auto 1fr;gap:12px 32px;font-size:15px}
+.contact dt{font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);padding-top:3px}
+.contact dd{color:rgba(245,239,228,.86)}
+.closing-mark{text-align:center}
+.closing-mark img{width:230px;margin:0 auto}
+.closing-mark p{font-family:var(--serif);font-style:italic;font-size:22px;margin-top:26px}
+.closing-mark .label{margin-top:14px;font-size:10px;letter-spacing:.3em}
+.foot{margin-top:var(--sec);border-top:1px solid var(--line-dark)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;height:84px;font-size:13px;color:rgba(245,239,228,.55)}
+.foot nav{display:flex;gap:28px}
+.foot nav a:hover{color:var(--cream)}
+.aqua-line{height:6px;background:var(--aqua)}
+
+/* responsif */
+@media (max-width:1080px){
+  :root{--pad:40px;--sec:110px}
+  .nav{gap:24px}
+  .hero-copy{padding:80px 48px 80px var(--pad)}
+  .founder-grid{gap:56px}
+  .quote{padding:56px}
+}
+@media (max-width:900px){
+  .nav{display:none;position:absolute;top:88px;left:0;right:0;background:var(--navy);flex-direction:column;align-items:flex-start;gap:22px;padding:28px var(--pad) 36px;border-bottom:1px solid var(--line-dark)}
+  .nav.open{display:flex}
+  .menu-btn{display:block}
+  .hero{grid-template-columns:1fr;min-height:0}
+  .hero-img{height:56vw;min-height:300px;order:-1}
+  .hero-copy{padding:64px var(--pad) 72px}
+  .why-top,.approach-head,.record-grid,.mentor,.closing-grid,.founder-grid,.serve{grid-template-columns:1fr;gap:40px}
+  .three,.tiles,.pillars{grid-template-columns:1fr}
+  .three>div+div{border-left:0;border-top:1px solid var(--line)}
+  .timeline{grid-template-columns:1fr 1fr;gap:56px 0}
+  .timeline::before{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats>div:nth-child(3){padding-left:0;border-left:0}
+  .quote{grid-template-columns:1fr;gap:24px;padding:48px 36px}
+  .closing-mark{text-align:left}.closing-mark img{margin:0}
+  .photo-strip{height:300px}.record-photo{height:340px}
+  .combine .wrap{height:auto;padding:36px var(--pad)}
+}
+@media (max-width:560px){
+  :root{--pad:24px;--sec:88px}
+  .band span{font-size:10px;letter-spacing:.28em}
+  .roles{grid-template-columns:1fr}
+  .timeline{grid-template-columns:1fr}
+  .hero-cta{flex-direction:column;align-items:flex-start;gap:26px}
+  .runhead{padding-bottom:48px}
+  .foot .wrap{flex-direction:column;height:auto;gap:14px;padding:28px var(--pad);align-items:flex-start}
+  .foot nav{flex-wrap:wrap;gap:16px}
+  .avodah-word{font-size:76px}
+  .h2 br{display:none}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="wrap">
+    <a href="#top" aria-label="AVODAH Visi Prima Global, ke beranda"><img src="../img/avodah-logo-header-gelap.png" alt="AVODAH Visi Prima Global"></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav">
+      <a href="#top" class="current">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#services">Our Expertise</a>
+      <a href="#approach">Our Approach</a>
+      <a href="#">Insights</a>
+      <a href="#contact" class="btn">Contact Us</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- 01 HERO: sampul compro -->
+<section class="hero">
+  <div class="hero-copy">
+    <p class="label">Leadership &amp; Business Development</p>
+    <div class="rule"></div>
+    <h1 class="h1">Work with Purpose.</h1>
+    <p class="accent h1">Lead with Impact.</p>
+    <p class="lead">Mitra pengembangan leader dan bisnis untuk bank dan perusahaan asuransi jiwa, dipimpin praktisi yang lebih dari 30 tahun membangun bisnis di industri yang sama.</p>
+    <div class="hero-cta">
+      <a href="#contact" class="btn">Book a Discovery Call</a>
+      <a href="#services" class="link">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-img"><img src="../img/city-sunset.jpg" alt="Pemandangan Jakarta saat matahari terbenam dari ruang kerja di gedung tinggi"></div>
+</section>
+<div class="band"><div class="wrap"><span>LEAD</span><span>GROW</span><span>REPRESENT</span></div></div>
+
+<!-- 02 MAKNA NAMA -->
+<section class="sec meaning" id="about">
+  <div class="wrap">
+    <div class="runhead"><span>Avodah · About</span><span>02</span></div>
+    <p class="label">The Meaning of Our Name</p>
+    <p class="hebrew" lang="he">עֲבוֹדָה</p>
+    <p class="avodah-word">Avodah</p>
+    <div class="rule"></div>
+    <p class="intro">Kata Ibrani kuno yang tidak punya satu terjemahan. Artinya tiga sekaligus.</p>
+    <div class="three">
+      <div><span class="num">01</span><h3>Work</h3><strong>Praktis dan berakar pada pengalaman nyata.</strong><p>Tools, framework, dan pendampingan langsung sampai tahap eksekusi.</p></div>
+      <div><span class="num">02</span><h3>Service</h3><strong>Hadir untuk membantu orang lain bertumbuh.</strong><p>Mentoring, coaching, dan pengembangan tim.</p></div>
+      <div><span class="num">03</span><h3>Calling</h3><strong>Integritas dan makna di balik pekerjaan.</strong><p>Kepemimpinan yang berkarakter dan personal branding yang jujur.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark essence">
+  <div class="wrap">
+    <p class="label">Our Brand Essence</p>
+    <h2 class="h2">Work as a Calling.</h2>
+    <p>Pekerjaan yang dijalani dengan integritas, tujuan, dan kepedulian lebih dari sekadar pekerjaan. Itu panggilan.</p>
+  </div>
+</section>
+<div class="photo-strip"><img src="../img/mountain.jpg" alt="Pegunungan berkabut saat matahari terbit" loading="lazy"></div>
+
+<!-- 03 WHY AVODAH -->
+<section class="sec white">
+  <div class="wrap">
+    <div class="runhead"><span>Avodah · Why Avodah</span><span>03</span></div>
+    <div class="why-top">
+      <div>
+        <p class="label">Why Avodah</p>
+        <h2 class="h2">A Partner Who Has Sat<br>in the Same Chair.</h2>
+      </div>
+      <p>Avodah dibangun oleh leader yang pernah membangun distribusi asuransi dari nol, di bancassurance, agency, worksite, dan telemarketing. Karena itu yang dibawa ke tim klien adalah pengalaman memegang target, bukan teori dari luar industri.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><span class="n">01</span><h3>Practitioner-led</h3><p>Didirikan oleh leader yang membangun bisnis, bukan oleh teoretisi.</p></div>
+      <div class="tile"><span class="n">02</span><h3>Every Distribution Channel</h3><p>Bancassurance dari sisi bank dan sisi asuransi, ditambah agency, worksite, dan telemarketing.</p></div>
+      <div class="tile"><span class="n">03</span><h3>Purpose-driven</h3><p>Bekerja sebagai panggilan, dengan integritas dan dampak yang bertahan lama.</p></div>
+    </div>
+    <div class="serve">
+      <p class="label">Who We Serve</p>
+      <div class="pills"><span>Bank</span><span>Perusahaan asuransi jiwa</span><span>BUMN</span><span>Pimpinan korporasi di sektor keuangan</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 04 SERVICES -->
+<section id="services">
+  <div class="svc-head">
+    <div class="wrap">
+      <div class="runhead"><span>Avodah · Our Expertise</span><span>04</span></div>
+      <p class="label">Our Services</p>
+      <h2 class="h2">Five Services. Three Pillars.</h2>
+      <p class="accent h2">One Purpose.</p>
+    </div>
+  </div>
+  <div class="svc-body">
+    <div class="wrap pillars">
+      <article class="pillar">
+        <h3>LEAD</h3><p class="sub">Growing Leaders and Teams</p>
+        <div class="svc"><h4>Practical Leadership</h4><p>Program kepemimpinan yang disusun dari 5 Levels of Leadership John Maxwell.</p><p class="note">Signature module: <em>I Know What Is Expected of Me</em></p></div>
+        <div class="svc"><h4>People Development</h4><p>Tim sales dan service yang dipercaya nasabah, dengan fokus Priority dan Private Banking.</p></div>
+      </article>
+      <article class="pillar grow">
+        <h3>GROW</h3><p class="sub">Growing the Business</p>
+        <div class="svc"><h4>Bancassurance Business Consulting</h4><p>Pendampingan pertumbuhan bisnis dari dua sisi, bank dan perusahaan asuransi jiwa, mulai dari strategi sampai eksekusi.</p></div>
+        <div class="svc"><h4>Sales Effectiveness</h4><p>Memperkuat skill penjualan, kebiasaan coaching, dan produktivitas tim yang berkelanjutan.</p></div>
+      </article>
+      <article class="pillar rep">
+        <h3>REPRESENT</h3><p class="sub">Growing Trust and Presence</p>
+        <div class="svc"><h4>Personal Branding &amp; Professional Presence</h4><p>Membangun kredibilitas dan kehadiran profesional, serta cara mewakili institusi secara bertanggung jawab.</p><p class="note">Dipandu Certified Brand Image Professional (CBIP)</p></div>
+      </article>
+    </div>
+    <div class="combine"><div class="wrap"><div class="rule"></div><p>Setiap pilar bisa dijalankan sendiri, atau digabung menjadi satu program pengembangan.</p></div></div>
+  </div>
+</section>
+
+<!-- 05 FOUNDER -->
+<section class="sec">
+  <div class="wrap">
+    <div class="runhead"><span>Avodah · Our Founder</span><span>05</span></div>
+    <p class="label">Our Founder</p>
+    <h2 class="h2" style="margin-top:26px;color:var(--navy)">From Building Businesses</h2>
+    <p class="accent h2" style="color:var(--aqua)">to Building People</p>
+    <div class="founder-grid">
+      <figure class="portrait"><img src="../img/fabiola-sondakh-1.jpg" alt="Fabiola Sondakh, Founder &amp; Director AVODAH" loading="lazy"><div class="rule"></div></figure>
+      <div>
+        <p class="founder-name">Fabiola Sondakh</p>
+        <p class="titles">Founder &amp; Director &nbsp;|&nbsp; Certified Brand Image Professional &nbsp;|&nbsp; Erickson Professional Coach</p>
+        <div class="bio">
+          <p><b>Building.</b> Lebih dari tiga dekade di asuransi dan perbankan. Ia meluncurkan bisnis baru, membenahi operasi yang sudah berjalan, dan belajar dari kegagalan sebanyak dari keberhasilan.</p>
+          <p><b>Leading.</b> Membangun distribusi asuransi dari nol, dari bancassurance di sisi asuransi maupun bank sampai agency, worksite, dan telemarketing, hingga level direktur.</p>
+          <p><b>Serving.</b> Kini ia menjadi mentor dan coach bagi para leader bisnis, membawa pengalaman nyata ke dalam pengembangan kepemimpinan dan tim.</p>
+        </div>
+        <div class="stats">
+          <div><b>30+</b><span>tahun di asuransi dan perbankan</span></div>
+          <div><b>20+</b><span>tahun membangun bancassurance</span></div>
+          <div><b>9</b><span>institusi keuangan</span></div>
+          <div><b>9</b><span>sertifikasi profesional</span></div>
+        </div>
+        <a href="#" class="link">Read Full Profile</a>
+      </div>
+    </div>
+    <div class="quote">
+      <blockquote>“For thirty years, I built businesses. Now I build the people who will build what comes next.”</blockquote>
+      <p class="label">Fabiola Sondakh</p>
+    </div>
+  </div>
+</section>
+
+<!-- 06 TRACK RECORD -->
+<div class="record-photo"><img src="../img/city-leader.jpg" alt="Seorang eksekutif memandang kota Jakarta saat senja" loading="lazy"></div>
+<section class="sec dark">
+  <div class="wrap">
+    <div class="runhead"><span>Avodah · Track Record</span><span>06</span></div>
+    <div class="record-grid">
+      <div>
+        <p class="label">Career Track Record</p>
+        <h2 class="h2">Selected Experience in the Financial Industry</h2>
+      </div>
+      <ul class="roles">
+        <li><b>Director of Individual Business</b><span>PT Asuransi Jiwa IFG (IFG Life)</span></li>
+        <li><b>VP Bancassurance &amp; Group Business</b><span>PT BNI Life</span></li>
+        <li><b>Director of Individual Business &amp; Restructuring</b><span>PT Asuransi Jiwasraya (Persero)</span></li>
+        <li><b>Head of Bancassurance in Branch</b><span>PT Allianz Life Indonesia</span></li>
+        <li><b>Director of Retail Marketing</b><span>PT BRI Life</span></li>
+        <li><b>Assistant Director of Agency for Region 1</b><span>Asuransi AIA Indonesia</span></li>
+        <li><b>VP Bancassurance</b><span>PT Bank Negara Indonesia (Persero) Tbk.</span></li>
+        <li><b>Head of Agency Sales &amp; Development</b><span>PT AXA Life Indonesia</span></li>
+        <li><b>VP Funding &amp; Service</b><span>PT Bank Negara Indonesia (Persero) Tbk.</span></li>
+        <li><b>Unit Manager</b><span>PT AJ Sewu New York Life</span></li>
+      </ul>
+    </div>
+    <div class="mentor">
+      <h3>From Business Builder to Leadership Mentor</h3>
+      <p>Pelatihan coaching profesional dan sertifikasi John Maxwell, dipadukan dengan pengalaman panjang sebagai eksekutif. Semuanya kini dicurahkan untuk mengembangkan para leader bisnis dan tim mereka.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 07 APPROACH -->
+<section class="sec white" id="approach">
+  <div class="wrap">
+    <div class="runhead"><span>Avodah · Our Approach</span><span>07</span></div>
+    <div class="approach-head">
+      <div>
+        <p class="label">Our Approach</p>
+        <h2 class="h2" style="color:var(--navy)">From Diagnosis</h2>
+        <p class="accent h2 gold">to Lasting Habits.</p>
+      </div>
+      <p>Setiap program berjalan dalam empat tahap. Durasinya disesuaikan dengan kebutuhan tim, dan pendampingan tidak berhenti di hari terakhir workshop.</p>
+    </div>
+    <div class="timeline">
+      <div class="step"><span class="num">01</span><h3>Diagnose</h3><p>Memahami tujuan, orang, dan performa saat ini lewat interview dan assessment.</p></div>
+      <div class="step"><span class="num">02</span><h3>Design</h3><p>Program disusun sesuai konteks, peran, dan target tim.</p></div>
+      <div class="step"><span class="num">03</span><h3>Deliver</h3><p>Workshop, coaching, dan konsultasi langsung, dibawakan oleh praktisi.</p></div>
+      <div class="step"><span class="num">04</span><h3>Sustain</h3><p>Follow-up coaching, tools, dan review progres supaya kebiasaan baru bertahan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 08 PENUTUP -->
+<section class="sec dark closing" id="contact">
+  <div class="wrap">
+    <div class="runhead"><span>Avodah · Contact</span><span>08</span></div>
+    <div class="closing-grid">
+      <div>
+        <p class="label">Let's Work Together</p>
+        <h2 class="h2">Let's Start with a Conversation.</h2>
+        <p class="lead">Kami siap menjadi mitra dalam mengembangkan orang dan organisasi, untuk dampak yang nyata dan bertahan lama.</p>
+        <div class="hero-cta">
+          <a href="#" class="btn">Book a Discovery Call</a>
+          <a href="#" class="link">Chat on WhatsApp</a>
+        </div>
+        <dl class="contact">
+          <dt>Email</dt><dd>info@avodah.co.id</dd>
+          <dt>WhatsApp</dt><dd>[Nomor WhatsApp]</dd>
+          <dt>LinkedIn</dt><dd>Avodah Visi Prima Global</dd>
+        </dl>
+      </div>
+      <div class="closing-mark">
+        <img src="../img/avodah-logo-gelap.png" alt="" loading="lazy">
+        <p>Work with Purpose. Lead with Impact.</p>
+        <p class="label">Practical Development. Real Impact.</p>
+      </div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="wrap">
+      <span>© 2026 PT Avodah Visi Prima Global</span>
+      <nav><a href="#about">About Us</a><a href="#services">Our Expertise</a><a href="#approach">Our Approach</a><a href="#">Insights</a><a href="#contact">Contact Us</a></nav>
+    </div>
+  </div>
+  <div class="aqua-line"></div>
+</section>
+
+</main>
+
+<script>
+const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded',false)}));
+</script>
+</body>
+</html>
