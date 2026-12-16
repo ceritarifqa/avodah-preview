@@ -98,6 +98,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     }
     [hidden] { display: none !important; }
   </style>
+<style id="pindah-pilihan-css">
+#pindah-pilihan{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:4px;padding:6px;background:rgba(15,42,68,.94);border:1px solid rgba(184,137,62,.55);border-radius:999px;box-shadow:0 8px 28px rgba(0,0,0,.28);font-family:Inter,system-ui,sans-serif;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#pindah-pilihan span{color:#C9CFD6;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding:0 10px 0 12px}
+#pindah-pilihan a{display:flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding:0 12px;border-radius:999px;color:#F5EFE4;text-decoration:none;font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;line-height:1;transition:background .2s}
+#pindah-pilihan a:hover{background:rgba(245,239,228,.12)}
+#pindah-pilihan a.aktif{background:#B8893E;color:#0F2A44;font-weight:600}
+#pindah-pilihan a.semua{font-family:Inter,system-ui,sans-serif;font-size:11px;letter-spacing:.12em;text-transform:uppercase;border-left:1px solid rgba(245,239,228,.2);border-radius:0 999px 999px 0;margin-left:4px}
+@media(max-width:480px){#pindah-pilihan span{display:none}#pindah-pilihan a{min-width:34px;height:34px;padding:0 10px}#pindah-pilihan{bottom:12px}}
+@media print{#pindah-pilihan{display:none}}
+</style>
 </head>
 <body class="bg-cream text-on-cream antialiased selection:bg-gold selection:text-navy">
   <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
@@ -758,4 +768,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+
+<nav id="pindah-pilihan" aria-label="Pindah pilihan desain"><span>Pilihan</span><a href="../a/">A</a><a href="../b/">B</a><a href="../c/" class="aktif" aria-current="page">C</a><a href="../d/">D</a><a class="semua" href="../">Semua</a></nav>
 </body></html>
